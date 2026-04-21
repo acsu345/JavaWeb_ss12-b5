@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Danh sách bác sĩ</h2>
+
+<a href="/med-manager/doctors/add">Thêm mới</a>
+
+<form action="/med-manager/doctors/search">
+    <input name="phone" placeholder="Nhập SĐT">
+    <button>Tìm</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Chuyên khoa</th>
+        <th>Avatar</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.specialty}"></td>
+        <td>
+            <img th:src="@{'/images/' + ${d.avatar}}" width="80">
+        </td>
+        <td>
+            <a th:href="@{'/med-manager/doctors/edit/' + ${d.id}}">Edit</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
